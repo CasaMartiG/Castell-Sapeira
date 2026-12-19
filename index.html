@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>El castell de Sapeira – vídeos i model 3D</title>
+<meta name="claude:search" content="Model 3D interactiu i de realitat augmentada del castell de Sapeira cap al 1640: torre sobre la roca, castell vell, castell nou amb enllosat i garites, muralla, corrals, església, fossar i abadia. Es pot girar, canviar a colors segons les fonts i col·locar sobre una taula amb el mòbil; cada número obre una fitxa amb la font. Reconstrucció hipotètica, visor de patrimoni.">
+<style>
+:root{--bg:#f6f1e7;--fg:#2b2620;--mut:#6c6355;--acc:#8a4b2d;--card:#fffdf8;--line:#ded5c3}
+@media (prefers-color-scheme:dark){:root{--bg:#1d1a16;--fg:#efe8da;--mut:#b3a995;--acc:#e0a07a;--card:#26221d;--line:#3a342b}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 Georgia,serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{padding:18px 18px 6px;max-width:980px;margin:auto}
+h1{font-size:1.45rem;margin:0 0 4px;line-height:1.2}
+header p{margin:0;color:var(--mut);font-size:.95rem}
+.wrap{max-width:980px;margin:auto;padding:8px 12px 28px}
+.mvbox{position:relative}
+model-viewer{width:100%;height:64vh;min-height:360px;background:linear-gradient(#dfe7ee,#f1eadb);border-radius:14px;border:1px solid var(--line)}
+.ar{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);background:var(--acc);color:#fff;border:0;border-radius:24px;padding:11px 20px;font:600 1rem system-ui,sans-serif;cursor:pointer;box-shadow:0 3px 10px #0004}
+.hs{width:26px;height:26px;border-radius:50%;border:2px solid #fff;background:var(--acc);color:#fff;font:700 12px system-ui,sans-serif;cursor:pointer;box-shadow:0 1px 6px #0006;padding:0}
+.hs.on{outline:3px solid #ffd27a}
+.or{font:600 11px system-ui,sans-serif;color:#3d3a33;background:#fffc;border-radius:8px;padding:2px 7px;pointer-events:none;white-space:nowrap}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 2px 4px;font:.85rem system-ui,sans-serif}
+.bar button{font:600 .85rem system-ui,sans-serif;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:18px;padding:6px 14px;cursor:pointer}
+.bar button[aria-pressed=true]{background:var(--acc);color:#fff;border-color:var(--acc)}
+.lg{color:var(--mut)}.lg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin:0 5px 0 10px;vertical-align:-1px}
+#fitxa{margin-top:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;min-height:96px}
+#fitxa h2{font-size:1.08rem;margin:0 0 4px}#fitxa p{margin:5px 0;font-size:.95rem}
+.src{color:var(--mut);font-size:.85rem}
+.hip{font-size:.88rem;border-left:3px solid #97a0ac;padding-left:8px;color:var(--mut)}
+.nota{font-size:.88rem;color:var(--mut);border-top:1px solid var(--line);padding-top:12px;margin-top:14px}
+.nota b{color:var(--fg)}
+</style>
+<style>
+.vids{max-width:980px;margin:auto;padding:4px 12px 8px}
+.vids h2,.m3d{font-size:1.12rem;margin:14px 2px 2px}
+.vids>p{margin:0 2px 10px;color:var(--mut);font-size:.92rem}
+.tria{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tria button{position:relative;display:flex;flex-direction:column;align-items:stretch;text-align:left;padding:0;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:12px;overflow:hidden;cursor:pointer;font:inherit}
+.tria button[aria-current=true]{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+.tria img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.tria .num{position:absolute;top:8px;left:8px;width:38px;height:38px;border-radius:50%;background:var(--acc);color:#fff;font:700 1.25rem system-ui,sans-serif;display:flex;align-items:center;justify-content:center;border:2px solid #fff;box-shadow:0 2px 8px #0005}
+.tria .tt{padding:7px 10px 2px;font-size:.92rem;line-height:1.25;font-weight:700}
+.tria .du{padding:0 10px 8px;font:.78rem system-ui,sans-serif;color:var(--mut)}
+.tria .vist{display:none;margin-left:6px;color:#3b7a44}
+.tria button.fet .vist{display:inline}
+.player{margin-top:12px}
+.player video{width:100%;border-radius:12px;background:#000;display:block}
+.pbar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;font:.88rem system-ui,sans-serif;color:var(--mut)}
+.pbar button{font:600 .9rem system-ui,sans-serif;background:var(--acc);color:#fff;border:0;border-radius:18px;padding:8px 16px;cursor:pointer}
+.pbar button[hidden]{display:none}
+@media (max-width:560px){.tria{grid-template-columns:1fr}.tria button{flex-direction:row;align-items:center}.tria img{width:42%;flex:none}.tria .num{width:32px;height:32px;font-size:1.05rem}.tria .txt{flex:1}}
+</style>
+<header>
+<h1>El castell de Sapeira</h1>
+<p>Reconstrucció hipotètica a partir del Llibre de memòries de Joseph Sulla, el plànol de Francesc Sulla, la Relació del 1648 i l'observació del terreny.</p>
+</header>
+<section class="vids" aria-labelledby="tv">
+<h2 id="tv">Els vídeos</h2>
+<p>Mira'ls en ordre, de l'1 al 3. Subtítols en català, anglès i francès (botó CC del vídeo).</p>
+<div class="tria">
+ <button data-i="0" aria-current="true"><img src="videos/video1.jpg" alt=""><span class="num">1</span><span class="txt"><span class="tt">El castell cap al 1640<span class="vist">✓</span></span><br><span class="du">4 min 22 s · les 18 parts</span></span></button>
+ <button data-i="1"><img src="videos/video2.jpg" alt=""><span class="num">2</span><span class="txt"><span class="tt">Els quatre setges<span class="vist">✓</span></span><br><span class="du">2 min 56 s · 1642–1649</span></span></button>
+ <button data-i="2"><img src="videos/video3.jpg" alt=""><span class="num">3</span><span class="txt"><span class="tt">Francesc de Sulla i el final del castell<span class="vist">✓</span></span><br><span class="du">4 min 02 s · 1652–1752</span></span></button>
+</div>
+<div class="player">
+ <video id="vid" controls playsinline preload="metadata" poster="videos/video1.jpg" crossorigin="anonymous"></video>
+ <div class="pbar"><span id="vlab">Vídeo 1 de 3</span><button id="vnext">Vídeo següent ▶</button></div>
+</div>
+</section>
+<div class="wrap">
+<h2 class="m3d">Model 3D i realitat augmentada</h2>
+<div class="mvbox">
+<model-viewer id="mv" src="castell_real.glb" alt="Model 3D hipotètic del castell de Sapeira al segle XVII"
+  camera-controls touch-action="pan-y" auto-rotate auto-rotate-delay="5000" rotation-per-second="6deg"
+  camera-orbit="30deg 62deg auto" min-camera-orbit="auto 5deg auto" max-camera-orbit="auto 88deg auto"
+  shadow-intensity="1" shadow-softness="1" exposure="1.0" ar ar-modes="scene-viewer webxr quick-look" ar-scale="auto" ar-placement="floor" interaction-prompt="none">
+  <button slot="ar-button" class="ar">Veure-ho en realitat augmentada</button>
+  <button class="hs" slot="hotspot-1" data-position="-0.1716 0.1513 -0.026" data-normal="0 1 0" data-k="torre" aria-label="Torre de l'homenatge">1</button>
+  <button class="hs" slot="hotspot-2" data-position="-0.27 -0.04 -0.0267" data-normal="-1 0 0" data-k="roca" aria-label="La penya (Illa Petra)">2</button>
+  <button class="hs" slot="hotspot-3" data-position="-0.1532 0.0333 -0.0527" data-normal="0 0 -1" data-k="cambres" aria-label="Cambres de la Roca, de la torre i cisterna">3</button>
+  <button class="hs" slot="hotspot-4" data-position="-0.1067 0.016 0.001" data-normal="0 0 1" data-k="sala" aria-label="Quarto de la sala (castell vell)">4</button>
+  <button class="hs" slot="hotspot-5" data-position="-0.1233 0.0387 -0.053" data-normal="0 0 -1" data-k="capella" aria-label="Capella de dalt i seguers">5</button>
+  <button class="hs" slot="hotspot-6" data-position="-0.0267 0.032 -0.0657" data-normal="0 0 -1" data-k="nou" aria-label="Castell nou o quarto de la Porta">6</button>
+  <button class="hs" slot="hotspot-7" data-position="0.0013 0.0407 -0.068" data-normal="1 0 0" data-k="garites" aria-label="Paret del front i garites">7</button>
+  <button class="hs" slot="hotspot-8" data-position="0.002 -0.016 -0.0351" data-normal="1 0 0" data-k="portal" aria-label="Portal principal">8</button>
+  <button class="hs" slot="hotspot-9" data-position="-0.0713 0.0033 0.022" data-normal="0 1 0" data-k="enllosat" aria-label="L'enllosat">9</button>
+  <button class="hs" slot="hotspot-10" data-position="-0.0442 0.0047 0.0078" data-normal="0 1 0" data-k="trull" aria-label="Trull">10</button>
+  <button class="hs" slot="hotspot-11" data-position="-0.06 -0.028 0.0733" data-normal="0 1 0" data-k="bestiar" aria-label="Corral del bestiar">11</button>
+  <button class="hs" slot="hotspot-12" data-position="-0.0733 -0.0367 -0.113" data-normal="0 0 -1" data-k="rocafort_corrals" aria-label="Corrals de Rocafort">12</button>
+  <button class="hs" slot="hotspot-13" data-position="0.04 -0.0491 -0.1253" data-normal="0 0 -1" data-k="muralla" aria-label="Muralla devers Aragó i portal de Rocafort">13</button>
+  <button class="hs" slot="hotspot-14" data-position="0.09 0.0013 -0.0173" data-normal="0 1 0" data-k="escales" aria-label="Escales de l'església">14</button>
+  <button class="hs" slot="hotspot-15" data-position="0.1467 0.0227 -0.0733" data-normal="0 1 0" data-k="pati" aria-label="Pati de davant l'església">15</button>
+  <button class="hs" slot="hotspot-16" data-position="0.2013 0.0827 -0.0067" data-normal="0 1 0" data-k="esglesia" aria-label="Església de Santa Maria">16</button>
+  <button class="hs" slot="hotspot-17" data-position="0.25 0.024 -0.0067" data-normal="0 1 0" data-k="fossar" aria-label="Fossar i abadia">17</button>
+  <button class="hs" slot="hotspot-18" data-position="0.01 -0.0076 0.0713" data-normal="0 1 0" data-k="cases" aria-label="Cases veïnes i casa del sastre">18</button>
+  <div class="or" slot="hotspot-o1" data-position="0.06 -0.02 -0.178">Aragó · ponent</div>
+  <div class="or" slot="hotspot-o2" data-position="0.0 -0.02 0.146">Catalunya · llevant</div>
+  <div class="or" slot="hotspot-o3" data-position="0.33 0 0">nord ↑</div>
+  <div class="or" slot="hotspot-o4" data-position="-0.35 -0.06 -0.03">sud</div>
+</model-viewer>
+</div>
+<div class="bar" role="group" aria-label="Colors del model">
+  <button id="bReal" aria-pressed="true">Colors realistes</button>
+  <button id="bCert" aria-pressed="false">Colors segons les fonts</button>
+  <span class="lg" id="lg" hidden><i style="background:#cca86b"></i>Element que surt a les fonts<i style="background:#99a3b3"></i>Afegit sense font, per completar</span>
+</div>
+<div id="fitxa"><h2>Toca un número</h2><p>Cada punt explica què diuen les fonts d'aquella part, d'on surt, i què és suposició.</p></div>
+<div class="nota"><b>Com usar-ho:</b> gira'l amb el dit i amplia'l amb dos dits. El botó d'AR el posa sobre una taula o el terra a escala 1:150 (uns 70 cm de llarg); amb dos dits el pots fer més gran. Funciona al navegador del mòbil (Chrome a Android, Safari a iPhone).<br><br>
+<b>Com s'ha fet.</b> La planta segueix el plànol de Francesc Sulla (f. 73), dibuixat després del 1652: de l'entrada a la roca, la sala de l'homenatge, la primera sala, la segona sala i la sala del balcó, aquesta última al lloc de la torre. Se suposa que Francesc va refer el castell sobre els murs vells, de manera que les seves zones indiquen on eren el castell nou de Joseph, el quarto de la sala i la torre cap al 1640. Totes les estances numerades surten als documents, però <i>tots els volums són suposats</i>: cap font dona les alçades ni el gruix dels murs, i la torre podria no ser rodona. L'orientació surt de l'església (nau d'est a oest, amb el castell al sud) i quadra amb el plànol, on «Aragó» queda a ponent. L'església, separada i més alta, i les escales es basen en el terreny actual; el relleu és aproximat.</div></div>
+</div>
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
+<script>
+const SRC={real:"castell_real.glb",cert:"castell_cert.glb"};
+const F={"torre": ["Torre de l'homenatge", "La part més antiga del castell (documentat des del 1064), al punt més alt del poble, on avui hi ha el Mirador de la Terreta. Era la més alta i atreia els llamps: un en va fer caure un tros «com una flasada» i van morir els coloms de dins; la reparació es distingia perquè «la cals del reparat és mes blanca» (taca clara). Joseph la va arrebossar per la cara «devers lo castell» (cara clara) i cap al 1650 la descriu «de vellesa… malmesa», apuntalada amb fusta i ferro. El 1648 va ser l'últim refugi dels castellans: Rocabruna hi va fer un pont i una mina, i es van rendir.", "Es dibuixa rodona perquè ho eren moltes torres del Pallars Jussà fins a mitjan segle XI, però podria ser quadrangular, com la d'Orrit: cap document ho diu. Diàmetre (uns 6,5 m), alçada, porta elevada, espitlleres i coberta són suposats. La posició és la de la «sala del balcó» del plànol de Francesc, que es va fer al lloc de la torre.", "Llibre de memòries, img. 43, 63 (f. 71), f. 90, 120v; Relació de 1648; Catalunya Romànica."], "roca": ["La penya (Illa Petra)", "El nom de Sapeira ve d'«illa Petra», «ipsa Peira»: la penya on es va alçar la fortificació. La roca sobresortia per sobre de les sales: després del 1652 Francesc la va rebaixar «fins al igual de les sales del castell». Avui encara s'hi veuen l'aljub, forats a la roca i murs recolzats a la penya.", "La forma s'ha fet a partir de la fotografia actual de la penya; les mides són aproximades.", "Catalunya Romànica; Llibre de memòries, img. 63 (f. 71); observació sobre el terreny."], "cambres": ["Cambres de la Roca, de la torre i cisterna", "Entre la sala i la torre hi havia la cambra de la Roca, recolzada a la roca (s'hi pujava per dos graons), la cambra de la torre, al costat de la secreta (latrina), i la cambra de la cisterna, que recollia l'aigua dels teulats per una canonada: a l'hivern, amb 50 càrregues d'aigua n'hi havia prou. El 1641 un llamp va entrar per la canonada i va esclatar a la cambra on dormia Joseph. Avui l'aljub encara hi és.", "Les mides, la distribució interior i la secreta penjada són suposades.", "Llibre de memòries, img. 43–44, f. 120–121v."], "sala": ["Quarto de la sala (castell vell)", "Residència de la família. La sala tenia xemeneia, balcó i un sostre de bigues amb una biga comunera; les finestres donaven a la costa, i a sobre hi havia un pis de cambres «damunt lo balcó». Al costat, la saleta, la cambra del blat del delme i la cambra de Torella (?), amb graners i una finestra petita «feta al antich». Coberta de llosa a dues vessants, cap a la costa i cap al Clot.", "El volum segueix les zones de la «segona sala» (40 × 36 pams) i la «primera sala» (50 × 36 pams) del plànol de Francesc, suposant que va refer el castell sobre els murs vells. A quina banda era «la costa» és suposat.", "Llibre de memòries, img. 43–44, f. 73, f. 120–120v."], "capella": ["Capella de dalt i seguers", "La capella era dalt, prop de les cambres i d'una finestra «devers Aragó». El 1643 hi va esclatar un quintar de pólvora: van saltar el sostre i la teulada de llosa i es va trencar la biga mestra de la sala. Al mateix costat, el model mostra els seguers: ruscs d'abelles dins el gruix dels murs, que donaven 150–200 rals l'any de cera i mel.", "La finestra es posa a la façana de la banda d'Aragó; els seguers, en aquesta paret sense cap base concreta.", "Llibre de memòries, img. 43–44, f. 120, f. 146."], "nou": ["Castell nou o quarto de la Porta", "Obra de Joseph Sulla «desde fonaments», a partir del 1624, amb el seu germà el canonge Joan Baptista (fins a 1.600 lliures). A baix, voltes de pedra tosca amb el celler («porta fonda»), el celleret amb una tona i la cambra escura, amb reixes de ferro. Sobre les voltes, la cuina, amb la xemeneia dins el gruix del pilar del mig, la cambra de la reixa, la cambra del trull i dos aposentos, coberts amb teula sobre dos pilars. Va ser enderrocat el febrer del 1649.", "Es col·loca a la zona de la «sala de l'homenatge» del plànol de Francesc (50 × 40 pams), a l'extrem de l'entrada i oposat a la roca. Alçades suposades.", "Llibre de memòries, img. 20, 44, 71 (f. 90), 100–101 (f. 122v–124), f. 73."], "garites": ["Paret del front i garites", "Joseph va aixecar «la paret del front ab una garita a cada cantonada»: dues garites a la façana de l'entrada. El plànol de Francesc també dibuixa garites i merlets cada 4 pams, però és del projecte posterior.", "La forma i les teulades de les garites són suposades.", "Llibre de memòries, img. 71 (f. 90), f. 73."], "portal": ["Portal principal", "Portal de pedra picada, amb una segona porta darrere. El pas era estret, d'uns 5 pams (prop d'1 m); Joseph el volia de 8 pams. El 1649 els castellans en van cremar la porta. Al plànol de Francesc hi ha una porta en arc a la paret de baix de la sala de l'homenatge.", "Es posa on Francesc dibuixa la porta, suposant que reaprofitava l'entrada antiga.", "Llibre de memòries, img. 17, 44, f. 73, f. 122v."], "enllosat": ["L'enllosat", "Un pati descobert sobre les voltes, de lloses picades, amb tres canals de pedra que llançaven l'aigua al corral del bestiar; Joseph hi va afegir tres canals de ferro més llargues. Les cambres de sota l'enllosat tenien reixes. Al plànol de Francesc, en aquesta banda hi ha un «Enllosat que ha de ser» i una part «Derrocada, fer dos aposentos»: probablement el que quedava del castell nou enderrocat.", "Les mides surten de les zones del plànol, però la identificació amb l'enllosat de Joseph és una hipòtesi.", "Llibre de memòries, img. 100–101, f. 73, f. 133."], "trull": ["Trull", "Per fer el vi, «al costat de la porta del castell». Al plànol de Francesc el trull és a baix a l'esquerra, al costat de la sala de l'homenatge. Avui en queden les restes al peu de les escales que baixen de l'església: mirant cap a la penya, el trull queda a l'esquerra (banda de Catalunya) i la casa nova de Francesc a la dreta (banda d'Aragó), igual que al plànol. La casa nova és posterior al 1652 i no surt al model.", "La forma del volum és suposada.", "Llibre de memòries, f. 73, f. 122v–124; observació sobre el terreny."], "bestiar": ["Corral del bestiar", "Les canals de l'enllosat hi abocaven l'aigua. Més tard, Francesc hi va aixecar murs de calç i cant «des del corral del bestiar» fins al nivell del sostre de la sala, cosa que indica que el corral era bastant més avall que les sales.", "La posició, al peu de l'enllosat, i la forma són suposades.", "Llibre de memòries, img. 100–101, f. 71."], "rocafort_corrals": ["Corrals de Rocafort", "A sota del castell hi havia els corrals de Rocafort, amb voltes. El febrer del 1649 els castellans van entrar per aquí i van calar foc a la porta.", "La banda (la d'Aragó, per la relació amb el portal de Rocafort), la mida i els arcs són suposats.", "Llibre de memòries, img. 17, 44."], "muralla": ["Muralla devers Aragó i portal de Rocafort", "Joseph va fer «una muralla devers Aragó ab un portal de pedra picada molt bo», amb un pas per sobre de la muralla fins al pati de davant l'església, per 100 lliures. El 1649 la van enderrocar. El forn del senyor era fora de la muralla: el 1642 Azlor va guanyar «lo pati de Boixadera i forn», però no va poder entrar al lloc.", "El traçat, l'alçada i la posició del portal són suposats. No es dibuixen merlets perquè només surten als projectes posteriors.", "Llibre de memòries, img. 17, 44, 71 (f. 90), f. 87."], "escales": ["Escales de l'església", "Les escales baixen del pati de davant l'església fins a la part baixa del castell, on hi ha el trull i la casa nova. Encara existeixen.", "No se sap si ja hi eren el 1640, ni el seu traçat exacte.", "Observació sobre el terreny."], "esglesia": ["Església de Santa Maria", "És a la part alta del poble, separada del castell i al seu nord. Nau única d'est a oest, amb la capçalera a llevant: l'absis semicircular es va substituir, probablement abans del 1650, per un cos quadrat que fa de sagristia. El creuer sud, gran, és a la banda del castell, a tocar de la porta: segurament és la capelleta del costat de l'altar major que Joseph situa «a la part del castell». El creuer nord és una franja estreta. A l'angle sud-oest hi ha el campanar, que abans del 1959 era una torre baixa de maçoneria amb coberta a dues aigües. El 1648 els veïns s'hi van tancar i Rocabruna la va fer foradar perquè es rendissin.", "La distància al castell, les alçades i les mides són aproximades. No se sap si el campanar ja hi era el 1640. El baptisteri del costat nord és posterior i no es mostra.", "Llibre de memòries, img. 43, f. 127; Relació de 1648; anàlisi de l'església (fotos del 6-12-2026); Catalunya Romànica."], "fossar": ["Fossar i abadia", "L'abadia (la casa del rector) era adossada a la façana de ponent de l'església, i Rocabruna la va enderrocar el 1648 «pera que lo castell restàs mes fort». Joseph projectava refer-la amb un pas perquè el rector anés a l'església sense passar per la porta del castell. El fossar era entre la sagristia, l'abadia, les cases de Bayasca i de Costa i el pati de davant l'església.", "La posició del fossar, al costat nord, és una hipòtesi. Les mides i la forma de l'abadia són suposades.", "Llibre de memòries, f. 126–128; Relació de 1648; foto de cap al 1955."], "pati": ["Pati de davant l'església", "Davant la porta de l'església hi havia un pati que era del senyor, segurament l'actual plaça de l'Alsineta. Des del castell s'hi passava per sobre de la muralla de la banda d'Aragó, potser amb un «pont llevadís (?)». Joseph volia traslladar-hi el fossar i tancar el castell i l'església en un sol recinte.", "La mida i el nivell del pati són suposats.", "Llibre de memòries, img. 71 (f. 90), f. 126–126v."], "cases": ["Cases veïnes i casa del sastre", "Les cases de Joan Costa, Jacint Miquel, Guimó, Joan del Rei (?), Bayasca i Amador eren les més properes al castell; Rocabruna en va fer enderrocar quatre el 1648. Al plànol de Francesc, a la cantonada de baix a l'esquerra, hi surt la «casa del sastre».", "Són tres volums il·lustratius; la posició i el nombre no tenen base documental, llevat de la casa del sastre, situada de manera aproximada.", "Llibre de memòries, f. 73, f. 125, 128v."]};
+const fi=document.getElementById('fitxa');
+function show(k){const f=F[k];if(!f)return;fi.innerHTML='';
+ const h=document.createElement('h2');h.textContent=f[0];
+ const p=document.createElement('p');p.textContent=f[1];
+ const q=document.createElement('p');q.className='hip';q.textContent='Suposat: '+f[2];
+ const r=document.createElement('p');r.className='src';r.textContent='Font: '+f[3];
+ fi.append(h,p,q,r);
+ document.querySelectorAll('.hs').forEach(b=>b.classList.toggle('on',b.dataset.k===k));}
+document.querySelectorAll('.hs').forEach(b=>b.addEventListener('click',()=>show(b.dataset.k)));
+const mv=document.getElementById('mv'),bR=document.getElementById('bReal'),bC=document.getElementById('bCert'),lg=document.getElementById('lg');
+function mode(c){mv.src=c?SRC.cert:SRC.real;bR.setAttribute('aria-pressed',!c);bC.setAttribute('aria-pressed',c);lg.hidden=!c;}
+bR.addEventListener('click',()=>mode(false));bC.addEventListener('click',()=>mode(true));
+/* Vídeos */
+const V=["video1","video2","video3"],LANGS=[["ca","Català"],["en","English"],["fr","Français"]];
+const vid=document.getElementById('vid'),vlab=document.getElementById('vlab'),vnext=document.getElementById('vnext');
+const cards=[...document.querySelectorAll('.tria button')];
+const nav=(navigator.language||'ca').slice(0,2),pref=['en','fr'].includes(nav)?nav:'ca';
+let cur=0,fets=[];
+try{fets=JSON.parse(localStorage.getItem('sapeira_vists')||'[]')}catch(e){}
+function marca(){cards.forEach((c,i)=>c.classList.toggle('fet',fets.includes(i)))}
+function carrega(i,play){
+ cur=i;vid.pause();vid.innerHTML='';
+ vid.poster=`videos/${V[i]}.jpg`;
+ const s=document.createElement('source');s.src=`videos/${V[i]}.mp4`;s.type='video/mp4';vid.append(s);
+ LANGS.forEach(([l,n])=>{const t=document.createElement('track');t.kind='subtitles';t.srclang=l;t.label=n;t.src=`videos/${V[i]}.${l}.vtt`;if(l===pref)t.default=true;vid.append(t)});
+ vid.load();
+ cards.forEach((c,k)=>c.setAttribute('aria-current',k===i));
+ vlab.textContent=`Vídeo ${i+1} de 3`;vnext.hidden=i===2;
+ if(play){vid.play().catch(()=>{})}
+}
+cards.forEach((c,i)=>c.addEventListener('click',()=>{carrega(i,true);vid.scrollIntoView({behavior:'smooth',block:'center'})}));
+vnext.addEventListener('click',()=>carrega(Math.min(cur+1,2),true));
+vid.addEventListener('ended',()=>{if(!fets.includes(cur)){fets.push(cur);try{localStorage.setItem('sapeira_vists',JSON.stringify(fets))}catch(e){}}marca();if(cur<2){vnext.textContent=`Ara el vídeo ${cur+2} ▶`}});
+vid.addEventListener('play',()=>{vnext.textContent='Vídeo següent ▶'});
+marca();carrega(0,false);
+</script>
+</body>
+</html>
