@@ -160,7 +160,7 @@ function textos(){const t=T[L];document.getElementById('tv').textContent=t.h;doc
  const m=document.querySelector('.m3d');if(m)m.textContent=t.m3d;
  lbtn.forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));document.documentElement.lang=L;}
 function carrega(i,play){
- cur=i;vid.pause();vid.innerHTML='';const base=L==='ca'?'videos/':`videos/${L}/`;
+ cur=i;vid.pause();vid.innerHTML='';const base=L==="ca"?"videos/":`${L}/`;
  vid.poster=`videos/${V[i]}.jpg`;
  const s=document.createElement('source');s.src=`${base}${V[i]}.mp4`;s.type='video/mp4';vid.append(s);
  SUBS[L].forEach(([l,n])=>{const t=document.createElement('track');t.kind='subtitles';t.srclang=l;t.label=n;t.src=L==='ca'?`videos/${V[i]}.${l}.vtt`:`${base}${V[i]}.vtt`;vid.append(t)});
