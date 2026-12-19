@@ -48,6 +48,10 @@ model-viewer{width:100%;height:64vh;min-height:360px;background:linear-gradient(
 .tria .du{padding:0 10px 8px;font:.78rem system-ui,sans-serif;color:var(--mut)}
 .tria .vist{display:none;margin-left:6px;color:#3b7a44}
 .tria button.fet .vist{display:inline}
+.lhead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.llengua{display:flex;gap:4px;margin-top:10px}
+.llengua button{font:700 .85rem system-ui,sans-serif;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:16px;padding:5px 12px;cursor:pointer;min-width:44px}
+.llengua button[aria-pressed=true]{background:var(--acc);color:#fff;border-color:var(--acc)}
 .player{margin-top:12px}
 .player video{width:100%;border-radius:12px;background:#000;display:block}
 .pbar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;font:.88rem system-ui,sans-serif;color:var(--mut)}
@@ -60,12 +64,15 @@ model-viewer{width:100%;height:64vh;min-height:360px;background:linear-gradient(
 <p>Reconstrucció hipotètica a partir del Llibre de memòries de Joseph Sulla, el plànol de Francesc Sulla, la Relació del 1648 i l'observació del terreny.</p>
 </header>
 <section class="vids" aria-labelledby="tv">
-<h2 id="tv">Els vídeos</h2>
-<p>Mira'ls en ordre, de l'1 al 3. Subtítols en català, anglès i francès (botó CC del vídeo).</p>
+<div class="lhead"><h2 id="tv">Els vídeos</h2>
+<div class="llengua" role="group" aria-label="Idioma / Language / Langue">
+ <button data-l="ca" aria-pressed="true">CA</button><button data-l="en" aria-pressed="false">EN</button><button data-l="fr" aria-pressed="false">FR</button>
+</div></div>
+<p id="vintro">Mira'ls en ordre, de l'1 al 3. Subtítols en català, anglès i francès (botó CC del vídeo).</p>
 <div class="tria">
- <button data-i="0" aria-current="true"><img src="videos/video1.jpg" alt=""><span class="num">1</span><span class="txt"><span class="tt">El castell cap al 1640<span class="vist">✓</span></span><br><span class="du">4 min 22 s · les 18 parts</span></span></button>
- <button data-i="1"><img src="videos/video2.jpg" alt=""><span class="num">2</span><span class="txt"><span class="tt">Els quatre setges<span class="vist">✓</span></span><br><span class="du">2 min 56 s · 1642–1649</span></span></button>
- <button data-i="2"><img src="videos/video3.jpg" alt=""><span class="num">3</span><span class="txt"><span class="tt">Francesc de Sulla i el final del castell<span class="vist">✓</span></span><br><span class="du">4 min 02 s · 1652–1752</span></span></button>
+ <button data-i="0" aria-current="true"><img src="videos/video1.jpg" alt=""><span class="num">1</span><span class="txt"><span class="tt"><span class="tx">El castell cap al 1640</span><span class="vist">✓</span></span><br><span class="du">4 min 22 s · les 18 parts</span></span></button>
+ <button data-i="1"><img src="videos/video2.jpg" alt=""><span class="num">2</span><span class="txt"><span class="tt"><span class="tx">Els quatre setges</span><span class="vist">✓</span></span><br><span class="du">2 min 56 s · 1642–1649</span></span></button>
+ <button data-i="2"><img src="videos/video3.jpg" alt=""><span class="num">3</span><span class="txt"><span class="tt"><span class="tx">Francesc de Sulla i el final del castell</span><span class="vist">✓</span></span><br><span class="du">4 min 02 s · 1652–1752</span></span></button>
 </div>
 <div class="player">
  <video id="vid" controls playsinline preload="metadata" poster="videos/video1.jpg" crossorigin="anonymous"></video>
@@ -130,28 +137,44 @@ const mv=document.getElementById('mv'),bR=document.getElementById('bReal'),bC=do
 function mode(c){mv.src=c?SRC.cert:SRC.real;bR.setAttribute('aria-pressed',!c);bC.setAttribute('aria-pressed',c);lg.hidden=!c;}
 bR.addEventListener('click',()=>mode(false));bC.addEventListener('click',()=>mode(true));
 /* Vídeos */
-const V=["video1","video2","video3"],LANGS=[["ca","Català"],["en","English"],["fr","Français"]];
+const V=["video1","video2","video3"];
+const T={
+ ca:{h:"Els vídeos",i:"Mira'ls en ordre, de l'1 al 3. Narració en català. Subtítols en català, anglès i francès (botó CC del vídeo).",
+     t:["El castell cap al 1640","Els quatre setges","Francesc de Sulla i el final del castell"],
+     d:["4 min 22 s · les 18 parts","2 min 56 s · 1642–1649","4 min 02 s · 1652–1752"],lab:"Vídeo {n} de 3",nx:"Vídeo següent ▶",ara:"Ara el vídeo {n} ▶",m3d:"Model 3D i realitat augmentada"},
+ en:{h:"The videos",i:"Watch them in order, from 1 to 3. Narration and subtitles in English (CC button). The captions inside the pictures are in Catalan.",
+     t:["The castle around 1640","The four sieges","Francesc de Sulla and the end of the castle"],
+     d:["4 min 17 s · the 18 parts","2 min 56 s · 1642–1649","3 min 55 s · 1652–1752"],lab:"Video {n} of 3",nx:"Next video ▶",ara:"Now video {n} ▶",m3d:"3D model and augmented reality"},
+ fr:{h:"Les vidéos",i:"Regardez-les dans l'ordre, de 1 à 3. Narration et sous-titres en français (bouton CC). Les légendes dans les images sont en catalan.",
+     t:["Le château vers 1640","Les quatre sièges","Francesc de Sulla et la fin du château"],
+     d:["4 min 15 s · les 18 parties","2 min 50 s · 1642–1649","3 min 54 s · 1652–1752"],lab:"Vidéo {n} sur 3",nx:"Vidéo suivante ▶",ara:"Maintenant la vidéo {n} ▶",m3d:"Modèle 3D et réalité augmentée"}};
+const SUBS={ca:[["ca","Català"],["en","English"],["fr","Français"]],en:[["en","English"]],fr:[["fr","Français"]]};
 const vid=document.getElementById('vid'),vlab=document.getElementById('vlab'),vnext=document.getElementById('vnext');
-const cards=[...document.querySelectorAll('.tria button')];
-const nav=(navigator.language||'ca').slice(0,2),pref=['en','fr'].includes(nav)?nav:'ca';
+const cards=[...document.querySelectorAll('.tria button')],lbtn=[...document.querySelectorAll('.llengua button')];
+let L='ca';try{const q=new URLSearchParams(location.search).get('lang');const sv=localStorage.getItem('sapeira_llengua');L=['ca','en','fr'].includes(q)?q:(['ca','en','fr'].includes(sv)?sv:(['en','fr'].includes((navigator.language||'').slice(0,2))?(navigator.language||'').slice(0,2):'ca'))}catch(e){}
 let cur=0,fets=[];
 try{fets=JSON.parse(localStorage.getItem('sapeira_vists')||'[]')}catch(e){}
 function marca(){cards.forEach((c,i)=>c.classList.toggle('fet',fets.includes(i)))}
+function textos(){const t=T[L];document.getElementById('tv').textContent=t.h;document.getElementById('vintro').textContent=t.i;
+ cards.forEach((c,i)=>{c.querySelector('.tx').textContent=t.t[i];c.querySelector('.du').textContent=t.d[i]});
+ const m=document.querySelector('.m3d');if(m)m.textContent=t.m3d;
+ lbtn.forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));document.documentElement.lang=L;}
 function carrega(i,play){
- cur=i;vid.pause();vid.innerHTML='';
+ cur=i;vid.pause();vid.innerHTML='';const base=L==='ca'?'videos/':`videos/${L}/`;
  vid.poster=`videos/${V[i]}.jpg`;
- const s=document.createElement('source');s.src=`videos/${V[i]}.mp4`;s.type='video/mp4';vid.append(s);
- LANGS.forEach(([l,n])=>{const t=document.createElement('track');t.kind='subtitles';t.srclang=l;t.label=n;t.src=`videos/${V[i]}.${l}.vtt`;if(l===pref)t.default=true;vid.append(t)});
+ const s=document.createElement('source');s.src=`${base}${V[i]}.mp4`;s.type='video/mp4';vid.append(s);
+ SUBS[L].forEach(([l,n])=>{const t=document.createElement('track');t.kind='subtitles';t.srclang=l;t.label=n;t.src=L==='ca'?`videos/${V[i]}.${l}.vtt`:`${base}${V[i]}.vtt`;vid.append(t)});
  vid.load();
  cards.forEach((c,k)=>c.setAttribute('aria-current',k===i));
- vlab.textContent=`Vídeo ${i+1} de 3`;vnext.hidden=i===2;
+ vlab.textContent=T[L].lab.replace('{n}',i+1);vnext.textContent=T[L].nx;vnext.hidden=i===2;
  if(play){vid.play().catch(()=>{})}
 }
+lbtn.forEach(b=>b.addEventListener('click',()=>{if(b.dataset.l===L)return;L=b.dataset.l;try{localStorage.setItem('sapeira_llengua',L)}catch(e){}textos();carrega(cur,false)}));
 cards.forEach((c,i)=>c.addEventListener('click',()=>{carrega(i,true);vid.scrollIntoView({behavior:'smooth',block:'center'})}));
 vnext.addEventListener('click',()=>carrega(Math.min(cur+1,2),true));
-vid.addEventListener('ended',()=>{if(!fets.includes(cur)){fets.push(cur);try{localStorage.setItem('sapeira_vists',JSON.stringify(fets))}catch(e){}}marca();if(cur<2){vnext.textContent=`Ara el vídeo ${cur+2} ▶`}});
-vid.addEventListener('play',()=>{vnext.textContent='Vídeo següent ▶'});
-marca();carrega(0,false);
+vid.addEventListener('ended',()=>{if(!fets.includes(cur)){fets.push(cur);try{localStorage.setItem('sapeira_vists',JSON.stringify(fets))}catch(e){}}marca();if(cur<2){vnext.textContent=T[L].ara.replace('{n}',cur+2)}});
+vid.addEventListener('play',()=>{vnext.textContent=T[L].nx});
+textos();marca();carrega(0,false);
 </script>
 </body>
 </html>
